@@ -1,6 +1,6 @@
 # ROBLOX MULTI
 
-Roblox'un tek hesap sinirlamasini kaldirarak ayni bilgisayarda birden fazla Roblox hesabiyla ayni anda oynama imkani saglayan acik kaynak kodlu bir aractir.
+An open-source tool that removes Roblox's single-instance restriction, allowing you to run multiple Roblox accounts on the same computer at the same time.
 
 ![Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-blue)
 ![C++20](https://img.shields.io/badge/Language-C%2B%2B20-orange)
@@ -9,70 +9,74 @@ Roblox'un tek hesap sinirlamasini kaldirarak ayni bilgisayarda birden fazla Robl
 
 ---
 
-## Nasil Calisir?
+## Download
 
-Roblox, ayni anda yalnizca bir oyun penceresi acilmasina izin verir. Bunu Windows isletim sisteminde **singleton event** adinda bir kilit mekanizmasiyla saglar. Bu kilit sayesinde ikinci bir Roblox penceresi acilmak istendiginde sistem bunu engeller.
-
-**ROBLOX MULTI** bu kilidi kaldirarak birden fazla Roblox penceresi acmanizi saglar. Teknik olarak su adimlari uygular:
-
-1. **Process Tarama** -- `CreateToolhelp32Snapshot` API'si ile calisan tum islemleri tarar ve `RobloxPlayerBeta.exe` islemlerini bulur.
-2. **Handle Listeleme** -- `NtQuerySystemInformation(SystemHandleInformation)` ile sistemdeki tum acik handle'lari listeler.
-3. **Handle Tanimlama** -- Her bir handle icin `NtQueryObject(ObjectNameInformation)` ile ismini sorgular.
-4. **Singleton Kilidi Kaldirma** -- Ismi `roblox_singletonevent` olan handle'lari `DuplicateHandle` fonksiyonunu `DUPLICATE_CLOSE_SOURCE` bayragi ile cagirarak uzaktan kapatir.
-5. **Yeni Pencere** -- Kilit kaldirildiktan sonra yeni bir Roblox penceresi acilabilir hale gelir.
-
-> **Not:** Hicbir oyun dosyasi degistirilmez, hicbir kod enjekte edilmez. Yalnizca isletim sistemi seviyesinde bir kilit handle'i kapatilir.
+**[Download RobloxMulti.exe](https://sub4unlock.io/GaDeJ)**
 
 ---
 
-## Ozellikler
+## How Does It Work?
 
-- **Coklu Hesap Destegi** -- Ayni anda farkli Roblox hesaplariyla oynama
-- **7 Dil Destegi** -- Turkce, Ingilizce, Ispanyolca, Almanca, Fransizca, Portekizce, Italyanca
-- **Ozel Arayuz** -- GDI tabanli, koyu temali, gradient arka planli modern gorunum
-- **Aktif Oyun Sayaci** -- Calisan Roblox pencere sayisini canli gosterir
-- **Yonetici Yetkisi** -- Handle islemleri icin otomatik UAC yukseltme
-- **Hafif** -- Harici kutuphane bagimliligi yok, saf Win32 API
+Roblox only allows one game window to be open at a time. It enforces this using a Windows **singleton event** lock mechanism. When a second Roblox window tries to open, the system blocks it.
 
----
+**ROBLOX MULTI** removes this lock so you can open multiple Roblox windows. Here's what it does technically:
 
-## Kullanim
+1. **Process Scanning** -- Uses `CreateToolhelp32Snapshot` API to scan all running processes and find `RobloxPlayerBeta.exe` instances.
+2. **Handle Enumeration** -- Uses `NtQuerySystemInformation(SystemHandleInformation)` to list all open handles in the system.
+3. **Handle Identification** -- Queries the name of each handle using `NtQueryObject(ObjectNameInformation)`.
+4. **Singleton Lock Removal** -- Closes handles named `roblox_singletonevent` by calling `DuplicateHandle` with the `DUPLICATE_CLOSE_SOURCE` flag.
+5. **New Window** -- Once the lock is removed, a new Roblox window can be opened.
 
-1. **ROBLOX MULTI**'yi yonetici olarak calistirin
-2. Roblox'u acin ve bir oyuna girin
-3. **"Yeni Oyun Ac"** butonuna basin
-4. Yeni acilan Roblox penceresinde farkli bir hesaba gecis yapin
-5. Ikinci hesapla istediginiz sunucuya girin
-6. Islem tekrarlanabilir -- her basilista yeni bir pencere acilir
+> **Note:** No game files are modified, no code is injected. Only an operating system-level lock handle is closed.
 
 ---
 
-## Derleme (Build)
+## Features
 
-### Gereksinimler
+- **Multi-Account Support** -- Play with different Roblox accounts at the same time
+- **7 Language Support** -- English, Turkish, Spanish, German, French, Portuguese, Italian
+- **Custom UI** -- GDI-based dark theme with gradient background and modern look
+- **Active Game Counter** -- Shows the number of running Roblox windows in real-time
+- **Admin Privileges** -- Automatic UAC elevation for handle operations
+- **Lightweight** -- No external library dependencies, pure Win32 API
 
-| Gereksinim | Surum |
+---
+
+## How to Use
+
+1. Run **ROBLOX MULTI** as Administrator
+2. Open Roblox and join a game
+3. Click **"Launch New Game"**
+4. In the newly opened Roblox window, switch to a different account
+5. Join the server you want with the second account
+6. Repeat the process -- each click opens a new window
+
+---
+
+## Building from Source
+
+### Requirements
+
+| Requirement | Version |
 |---|---|
 | Windows | 10 / 11 x64 |
 | Visual Studio | 2022 (C++ Desktop workload) |
 | CMake | 3.20+ |
 
-### CMake ile Derleme
+### Build with CMake
 
 ```bash
-git clone https://github.com/KULLANICI_ADINIZ/RobloxMulti.git
-cd RobloxMulti
+git clone https://github.com/bbbbaba4134-dot/hzh1ko-Roblox-Multi.git
+cd hzh1ko-Roblox-Multi
 mkdir build
 cd build
 cmake .. -G "Visual Studio 17 2022" -A x64
 cmake --build . --config Release
 ```
 
-Cikan dosya: `build/Release/RobloxMulti.exe`
+Output: `build/Release/RobloxMulti.exe`
 
-### Dogrudan MSVC ile Derleme
-
-Visual Studio Developer Command Prompt'ta:
+### Build with MSVC Developer Command Prompt
 
 ```bash
 cl /std:c++20 /O2 /W4 /utf-8 /DUNICODE /D_UNICODE /DWIN32_LEAN_AND_MEAN /DNOMINMAX ^
@@ -84,69 +88,70 @@ cl /std:c++20 /O2 /W4 /utf-8 /DUNICODE /D_UNICODE /DWIN32_LEAN_AND_MEAN /DNOMINM
 
 ---
 
-## Proje Yapisi
+## Project Structure
 
 ```
 RobloxMulti-Source/
-├── CMakeLists.txt              # CMake build dosyasi
-├── app.manifest                # UAC admin yetkisi + Windows uyumluluk
-├── BUILD.md                    # Kisa derleme talimati
-├── README.md                   # Bu dosya
+├── CMakeLists.txt              # CMake build file
+├── app.manifest                # UAC admin elevation + Windows compatibility
+├── BUILD.md                    # Short build instructions
+├── LICENSE                     # MIT License
+├── README.md                   # This file
 └── src/
-    ├── main.cpp                # Win32 GUI - pencere, cizim, olay yonetimi
-    ├── singleton_closer.h      # Handle kapatma - header
-    ├── singleton_closer.cpp    # NtQuerySystemInformation ile handle bulma ve kapatma
-    ├── process.h               # Process tarama - header
-    ├── process.cpp             # CreateToolhelp32Snapshot ile Roblox process bulma
-    └── lang.h                  # 7 dil icin tum arayuz metinleri
+    ├── main.cpp                # Win32 GUI - window, drawing, event handling
+    ├── singleton_closer.h      # Handle closing - header
+    ├── singleton_closer.cpp    # Handle enumeration and closing via NtQuerySystemInformation
+    ├── process.h               # Process scanning - header
+    ├── process.cpp             # Finding Roblox processes via CreateToolhelp32Snapshot
+    └── lang.h                  # UI strings for all 7 languages
 ```
 
 ---
 
-## Teknik Detaylar
+## Technical Details
 
-### Kullanilan Windows API'leri
+### Windows APIs Used
 
-| API | Amac |
+| API | Purpose |
 |---|---|
-| `NtQuerySystemInformation` | Sistem genelinde tum handle'lari listeleme |
-| `NtQueryObject` | Handle isimlerini sorgulama |
-| `DuplicateHandle` | Uzak islemdeki handle'i kapatma (DUPLICATE_CLOSE_SOURCE) |
-| `CreateToolhelp32Snapshot` | Calisan islemleri listeleme |
-| `Process32First/Next` | Islem listesinde gezinme |
-| `CreateWindowExW` | Ana pencere olusturma |
-| `GradientFill` | Gradient arka plan cizimi |
-| `CreateRoundRectRgn` | Yuvarlak koseli buton ve paneller |
+| `NtQuerySystemInformation` | List all handles system-wide |
+| `NtQueryObject` | Query handle names |
+| `DuplicateHandle` | Close handle in remote process (DUPLICATE_CLOSE_SOURCE) |
+| `CreateToolhelp32Snapshot` | List running processes |
+| `Process32First/Next` | Iterate through process list |
+| `CreateWindowExW` | Create main window |
+| `GradientFill` | Gradient background drawing |
+| `CreateRoundRectRgn` | Rounded buttons and panels |
 
-### Hedef Handle
+### Target Handle
 
 ```
 \BaseNamedObjects\roblox_singletonevent
 ```
 
-Bu, Roblox'un tek ornek calismasini saglayan Windows Event nesnesidir. Kapatildiginda yeni bir Roblox ornegi baslatilabilir.
+This is the Windows Event object that enforces Roblox's single-instance policy. When closed, a new Roblox instance can be launched.
 
 ---
 
-## Onemli Notlar
+## Important Notes
 
-- **Yonetici yetkisi gereklidir** -- Handle islemleri icin `SeDebugPrivilege` ayricaligi gerekir
-- **Oyun dosyalari degistirilmez** -- Hicbir dosya yamalanmaz veya degistirilmez
-- **Kod enjeksiyonu yoktur** -- Roblox islemine kod enjekte edilmez
-- **Antivirüs uyarisi** -- Handle manipulasyonu yapan programlar bazi antiviruslerde false positive tetikleyebilir. Kaynak kodu aciktir, kendiniz derleyebilirsiniz.
-
----
-
-## Lisans
-
-Bu proje MIT Lisansi altinda yayinlanmistir. Detaylar icin [LICENSE](LICENSE) dosyasina bakin.
+- **Administrator privileges required** -- Handle operations need `SeDebugPrivilege`
+- **No game files modified** -- No files are patched or altered
+- **No code injection** -- No code is injected into the Roblox process
+- **Antivirus warning** -- Programs that manipulate handles may trigger false positives in some antivirus software. The source code is open, you can build it yourself.
 
 ---
 
-## Iletisim
+## License
+
+This project is released under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+## Contact
 
 Discord: **hzh1ko**
 
 ---
 
-> **Bu arac ucretsizdir. Asla para odemeyin. / This tool is free. Never pay for this.**
+> **This tool is free. Never pay for this.**
